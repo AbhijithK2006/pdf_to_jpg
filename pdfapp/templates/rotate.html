@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Rotate PDF{% endblock %}
+
+{% block content %}
+<section class="card animate-fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 1rem;">Rotate PDF Pages</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Rotate your PDF pages permanently.</p>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% if error_message %}
+        <div class="alert alert-error">
+            <strong>Error:</strong> {{ error_message }}
+        </div>
+        {% endif %}
+
+        <div class="file-upload-wrapper">
+            <input type="file" name="pdf_file" class="file-upload-input" id="id_pdf_file" accept=".pdf" required>
+            <div class="file-upload-content">
+                <div class="file-upload-icon">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </div>
+                <div class="file-upload-text">Click to Upload PDF</div>
+                <div class="file-upload-hint">or drag and drop file here</div>
+                <p id="filename" style="margin-top: 15px; font-weight: 600; color: var(--secondary); display: none; background: rgba(0,0,0,0.2); padding: 0.5rem 1rem; border-radius: 0.5rem;"></p>
+            </div>
+        </div>
+        
+        <div style="margin-bottom: 2rem;">
+            <label for="id_rotation_angle" style="text-align: center; color: var(--text-muted); margin-bottom: 1rem;">Rotation Angle (Degrees)</label>
+            <input type="number" name="rotation_angle" id="id_rotation_angle" value="90" step="90" required style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 0.5rem; color: white; text-align: center; font-size: 1.2rem;">
+        </div>
+
+        <script>
+            document.querySelector('.file-upload-input').addEventListener('change', function(e) {
+                var fileName = e.target.files[0].name;
+                var fileDisplay = document.getElementById('filename');
+                fileDisplay.textContent = "Selected: " + fileName;
+                fileDisplay.style.display = 'inline-block';
+                
+                var icon = document.querySelector('.file-upload-icon i');
+                icon.className = "fa-solid fa-check-circle";
+                icon.style.color = "var(--secondary)";
+            });
+        </script>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Rotate PDF <i class="fa-solid fa-rotate-right" style="margin-left: 0.5rem;"></i>
+        </button>
+    </form>
+
+    {% if output_pdf %}
+    <div style="margin-top: 2rem; text-align: center; padding: 1rem; background: rgba(0, 255, 0, 0.1); border-radius: 0.5rem; border: 1px solid rgba(0, 255, 0, 0.2);">
+        <h3 style="margin-bottom: 1rem;">Rotation Successful!</h3>
+        <a href="{{ output_pdf }}" download class="btn btn-primary">
+            <i class="fa-solid fa-download"></i> Download Rotated PDF
+        </a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

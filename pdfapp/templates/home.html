@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Tools{% endblock %}
+
+{% block content %}
+<section class="hero animate-fade-in">
+    <h1>All-in-One <span class="highlight">PDF Tools</span></h1>
+    <p>Convert, Edit, and Manage your PDFs with ease. Fast, free, and secure.</p>
+</section>
+
+<section class="tools-grid animate-fade-in" id="tools">
+    
+    <a href="{% url 'pdf_to_jpg' %}" class="tool-card">
+        <div class="tool-icon">
+            <i class="fa-regular fa-image"></i>
+        </div>
+        <div class="tool-title">PDF to JPG</div>
+        <div class="tool-desc">Convert PDF pages to high-quality JPG images.</div>
+    </a>
+
+    <a href="{% url 'merge_pdf' %}" class="tool-card">
+        <div class="tool-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="tool-title">Merge PDF</div>
+        <div class="tool-desc">Combine multiple PDFs into a single file.</div>
+    </a>
+
+    <a href="{% url 'split_pdf' %}" class="tool-card">
+        <div class="tool-icon">
+            <i class="fa-solid fa-scissors"></i>
+        </div>
+        <div class="tool-title">Split PDF</div>
+        <div class="tool-desc">Extract pages or split your PDF file.</div>
+    </a>
+
+    <a href="{% url 'rotate_pdf' %}" class="tool-card">
+        <div class="tool-icon">
+            <i class="fa-solid fa-rotate-right"></i>
+        </div>
+        <div class="tool-title">Rotate PDF</div>
+        <div class="tool-desc">Rotate your PDF pages permanently.</div>
+    </a>
+
+    <a href="{% url 'img_to_pdf' %}" class="tool-card">
+        <div class="tool-icon">
+            <i class="fa-regular fa-file-pdf"></i>
+        </div>
+        <div class="tool-title">Image to PDF</div>
+        <div class="tool-desc">Convert JPG or PNG images to PDF.</div>
+    </a>
+
+</section>
+{% endblock %}

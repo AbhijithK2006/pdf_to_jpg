@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Merge PDF{% endblock %}
+
+{% block content %}
+<section class="card animate-fade-in" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="text-align: center; margin-bottom: 1rem;">Merge PDF Files</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Combine multiple PDFs into one document.</p>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% if error_message %}
+        <div class="alert alert-error">
+            <strong>Error:</strong> {{ error_message }}
+        </div>
+        {% endif %}
+
+        <div class="file-upload-wrapper">
+            <input type="file" name="pdf_files" class="file-upload-input" id="id_pdf_files" accept=".pdf" multiple required>
+            <div class="file-upload-content">
+                <div class="file-upload-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="file-upload-text">Click to Upload PDFs</div>
+                <div class="file-upload-hint">or drag and drop files here</div>
+                <p id="filename" style="margin-top: 15px; font-weight: 600; color: var(--secondary); display: none; background: rgba(0,0,0,0.2); padding: 0.5rem 1rem; border-radius: 0.5rem;"></p>
+            </div>
+        </div>
+
+        <script>
+            document.querySelector('.file-upload-input').addEventListener('change', function(e) {
+                var count = e.target.files.length;
+                var fileDisplay = document.getElementById('filename');
+                if (count > 0) {
+                    fileDisplay.textContent = count + " file(s) selected";
+                    fileDisplay.style.display = 'inline-block';
+                    
+                    var icon = document.querySelector('.file-upload-icon i');
+                    icon.className = "fa-solid fa-check-circle";
+                    icon.style.color = "var(--secondary)";
+                }
+            });
+        </script>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            Merge PDFs <i class="fa-solid fa-layer-group" style="margin-left: 0.5rem;"></i>
+        </button>
+    </form>
+
+    {% if output_pdf %}
+    <div style="margin-top: 2rem; text-align: center; padding: 1rem; background: rgba(0, 255, 0, 0.1); border-radius: 0.5rem; border: 1px solid rgba(0, 255, 0, 0.2);">
+        <h3 style="margin-bottom: 1rem;">Merge Successful!</h3>
+        <a href="{{ output_pdf }}" download class="btn btn-primary">
+            <i class="fa-solid fa-download"></i> Download Merged PDF
+        </a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
